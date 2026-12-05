@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:features": "tsx scripts/test-all-features.ts",
     "verify": "npm run typecheck && npm run lint && npm test",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

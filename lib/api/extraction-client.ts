@@ -9,6 +9,8 @@ import type {
   CandidateExtractionResponse,
   JobExtractionResponse,
 } from "@/lib/ai/extraction-contract";
+import type { EnrichmentResponse } from "@/lib/ai/enrichment-schemas";
+import type { EnrichmentRequestPayload } from "@/lib/ai/server-enrichment";
 
 const REQUEST_TIMEOUT_MS = 70_000;
 
@@ -100,10 +102,20 @@ export function requestJobExtraction(
 
 export function requestCandidateExtraction(
   text: string,
-  name?: string
+  name?: string,
+  biasSafe?: boolean
 ): Promise<CandidateExtractionResponse> {
   return postExtraction<CandidateExtractionResponse>(
     "/api/extract/candidate",
-    { text, name }
+    { text, name, ...(biasSafe ? { biasSafe: true } : {}) }
+  );
+}
+
+export function requestEnrichment<T>(
+  payload: EnrichmentRequestPayload
+): Promise<EnrichmentResponse<T>> {
+  return postExtraction<EnrichmentResponse<T>>(
+    "/api/extract/enrich",
+    payload as unknown as Record<string, unknown>
   );
 }

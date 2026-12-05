@@ -40,6 +40,11 @@ const PROVIDERS = [
     description: "Fully offline, deterministic, and available without any setup.",
   },
   {
+    id: "gemini",
+    name: "Google Gemini (gemini-2.5-flash)",
+    description: "Uses GEMINI_API_KEY from server .env with JSON schema mode and automatic offline fallback.",
+  },
+  {
     id: "ollama",
     name: "Ollama open-weight model",
     description: "Connects to a local model server such as Llama 3.2 or Qwen 2.5.",

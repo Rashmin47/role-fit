@@ -35,14 +35,14 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Workspace",
     items: [
       { name: "Overview", href: "/dashboard", icon: LayoutGrid },
-      { name: "Recruitment", href: "/recruitment", icon: Briefcase },
+      { name: "Job Screenings", href: "/recruitment", icon: Briefcase },
       { name: "Candidates", href: "/candidates", icon: Users },
     ],
   },
   {
-    label: "Intelligence",
+    label: "Career Tools",
     items: [
-      { name: "Career", href: "/career-intelligence", icon: Compass },
+      { name: "Resume Fit", href: "/career-intelligence", icon: Compass },
       { name: "Companies", href: "/insights", icon: Building2 },
     ],
   },
@@ -146,8 +146,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onClick={closeMobileMenu}
             className="flex items-center gap-2 rounded-md focus-visible:outline-none"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-nirman-dark text-[12px] font-semibold text-white">
-              R
+            <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-nirman-dark text-white">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <rect x="2" y="3" width="5" height="10" rx="1.5" fill="currentColor" />
+                <rect x="9" y="3" width="5" height="6" rx="1.5" fill="currentColor" fillOpacity="0.65" />
+                <circle cx="11.5" cy="11.5" r="2" fill="#3554d1" />
+              </svg>
             </span>
             <span className="text-[14px] font-semibold tracking-tight text-nirman-dark">
               Role Fit
@@ -225,13 +229,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <div className="flex items-center gap-2.5 rounded-md px-2 py-2">
-            <Avatar name="Rashmin Shrestha" tone="dark" size="sm" />
+            <Avatar name="Role Fit" tone="dark" size="sm" />
             <div className="min-w-0">
               <span className="block truncate text-[13px] font-medium leading-tight text-nirman-dark">
-                Rashmin Shrestha
+                Hiring Workspace
               </span>
               <span className="block truncate text-[12px] leading-tight text-nirman-text-muted">
-                Apex Engineering
+                Smart Hiring Workspace
               </span>
             </div>
           </div>

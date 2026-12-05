@@ -1,6 +1,6 @@
 import type { ScoringWeights } from "@/types";
 
-export type ExtractionProviderId = "mock" | "ollama";
+export type ExtractionProviderId = "mock" | "ollama" | "gemini";
 
 export interface WorkspaceSettings {
   provider: ExtractionProviderId;
@@ -78,8 +78,8 @@ export function validateWorkspaceSettings(
   const errors: string[] = [];
 
   const provider = input.provider;
-  if (provider !== "mock" && provider !== "ollama") {
-    errors.push('provider must be either "mock" or "ollama".');
+  if (provider !== "mock" && provider !== "ollama" && provider !== "gemini") {
+    errors.push('provider must be "mock", "ollama", or "gemini".');
   }
 
   const ollamaBaseUrl =
