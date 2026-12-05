@@ -9,7 +9,7 @@ import { processCandidateForBatch } from "@/lib/batch";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // Request-bound streaming, not a durable worker. Hosting limits still apply.
-export const maxDuration = 800;
+export const maxDuration = 300;
 
 export async function POST(request: Request) {
   const limit = checkRateLimit(`batch:${clientIdentifier(request)}`, 5, 60_000);
