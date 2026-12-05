@@ -6,7 +6,7 @@ import {
   getScreeningById,
   recomputeScreeningWeights,
 } from "@/lib/db/screenings";
-import { SAMPLE_SCREENINGS } from "@/lib/data/sample-data";
+import { getEphemeralScreening } from "@/lib/db/ephemeral-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,10 +29,10 @@ export async function GET(
     }
     return NextResponse.json({ screening });
   } catch (error) {
-    const sample = SAMPLE_SCREENINGS.find((s) => s.id === jobId);
+    const sample = getEphemeralScreening(jobId);
     if (sample) {
       console.warn(
-        "Database unavailable in GET /api/screenings/[jobId]; serving sample screening fallback.",
+        "Database unavailable in GET /api/screenings/[jobId]; serving ephemeral/sample screening fallback.",
         error
       );
       return NextResponse.json({ screening: sample, fallback: true });

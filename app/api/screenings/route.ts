@@ -5,7 +5,7 @@ import {
   validateCreateScreeningInput,
 } from "@/lib/api/screening-contract";
 import { createScreening, listScreenings } from "@/lib/db/screenings";
-import { SAMPLE_SCREENINGS } from "@/lib/data/sample-data";
+import { listEphemeralScreenings } from "@/lib/db/ephemeral-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ export async function GET(request: Request) {
       error
     );
     return NextResponse.json({
-      screenings: SAMPLE_SCREENINGS,
+      screenings: listEphemeralScreenings(),
       fallback: true,
     });
   }
