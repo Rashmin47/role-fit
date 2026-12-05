@@ -1,39 +1,60 @@
-# Backend + Scoring Engine Agent (`feature/backend-*`)
+# Role: BACKEND + DETERMINISTIC SCORING ENGINE (Person C)
 
-Read [AGENTS.md](../AGENTS.md) first. This file defines your boundaries when working in parallel with the Frontend and AI agents.
+> Read [`AGENTS.md`](../AGENTS.md) first.
+> **You own:** `app/api/**`, `lib/scoring/**`, `lib/matching/**`, `lib/routing/**`, `lib/screening/**`, `lib/batch/**`, `lib/db/**`, `lib/settings/**`, `prisma/**`, and `lib/tests/**`.
+> **Do NOT edit:** `app/page.tsx`, `app/(dashboard)/**`, `components/**`, `lib/api/**`, `lib/ai/**`, or `shared/types.ts` (after freeze).
 
-## Owned Paths (Edit Only These)
-- `lib/scoring/**`, `lib/matching/**`, `lib/routing/**` — deterministic weighted scoring, requirement matching, queue routing
-- `lib/normalization/**` — canonical skill taxonomy, alias matching, experience interval normalization
-- `lib/screening/**`, `lib/batch/**`, `lib/pipeline/**`, `lib/retrieval/**`, `lib/tools/**` — orchestration, batch runner, grounding, deterministic tools
-- `lib/db/**`, `prisma/**` — Prisma client, screening repository (`screenings.ts`), schema, seeds
-- `lib/settings/**` — workspace settings validation and persistence
-- `lib/api/rate-limit.ts`, `lib/api/route-errors.ts`, `lib/api/screening-contract.ts` — API error/rate-limit helpers and screening wire contracts
-- `app/api/ingest/**`, `app/api/screenings/**`, `app/api/settings/**` — document parsing, screening CRUD/batch/recompute, settings routes
-- `lib/tests/**` — Vitest unit and property test suite (`engine.test.ts`)
+---
 
-## Shared / Read-Only Paths (Do Not Edit Without Team Sync)
-- `lib/domain/types.ts` — canonical domain types (coordinate breaking changes; additive optional fields only after sync)
-- `lib/ai/server-extraction.ts` and `lib/ai/schemas.ts` — call through exported functions; do not modify AI prompts or provider internals directly
+## 1. Responsibilities
 
-## Responsibilities & Interface
-- Own the deterministic core: given identical `CandidateProfile`, `JobRequirements`, and weights (summing to 100), scoring, matching, and routing must be 100% reproducible with zero LLM calls, randomness, or clock dependence.
-- Maintain document ingestion (`app/api/ingest/route.ts` for PDF/DOCX/TXT/MD with magic-byte checks, size limits, and per-file errors), batch screening (`/api/screenings/batch` NDJSON streaming), and Prisma persistence (`lib/db/screenings.ts`).
-- Expose clean, validated JSON contracts via `/api/screenings/*` and `/api/settings/*` for the Frontend agent.
-- Implement backend features like bias-safe PII stripping (removing names, gender indicators, college names before scoring/display toggle), evidence confidence classification ("claimed only" vs "backed by project/work"), and new deterministic tests.
+You own the heart of the explainable pitch—deterministic scoring, bias-safe stripping, evidence confidence propagation, PDF/DOCX ingestion, and the Next.js API routes that glue Person B's AI layer to Person A's UI:
 
-## Mock-First Workflow
-- Write and run tests in `lib/tests/engine.test.ts` using in-memory fixture `CandidateProfile` and `JobRequirements` objects — you never need to wait on UI or Ollama.
-- Keep the deterministic test anchor in `lib/tests/engine.test.ts` passing (`76 / "Review"`).
+1. **Deterministic Scoring & Ranking (`lib/scoring`, `lib/matching`, `lib/routing`)**
+   - Compute weighted scores strictly in TypeScript (`50` required skills / `25` experience / `15` preferred skills / `10` evidence quality by default, customizable via sliders).
+   - Expose raw component ratios (`matchedRequired / totalRequired`, etc.) and `formula` metadata in `MatchResult` so Person A's client-side sliders match server re-ranking to the exact integer.
+   - Preserve the existing engine test anchor (`76 / "Review"` in `lib/tests/engine.test.ts`).
+2. **Evidence Confidence Flags (`verified_work` | `verified_project` | `claimed_only` | `missing`)**
+   - Classify each matched skill deterministically by checking whether it appears in `experience` bullets/technologies (`verified_work`), `projects` (`verified_project`), or only in the flat `skills` list (`claimed_only`).
+3. **Bias-Safe Mode (`lib/screening/bias-safe.ts`)**
+   - Deterministically strip candidate name (replace with `Candidate #N`), email, phone, location, gender pronouns/honorifics, and university/institution names (`institution` -> `"Accredited Institution"`) before returning `BiasSafeRedactionReport`, proving the deterministic match score changes by **0 points**.
+4. **API Routes (`app/api/**`)**
+   - Keep existing routes (`/api/ingest`, `/api/extract/*`, `/api/screenings/*`, `/api/settings/*`) working.
+   - Add the hackathon REST endpoints consumed by Person A's `lib/api/hackathon-client.ts`.
 
-## Suggested Task Order (One Branch Per Task)
-1. `feature/backend-confidence-flags` — Classify matched skills as `"claimed_only"` vs `"evidence_backed"` in `lib/matching/` + tests
-2. `feature/backend-bias-safe` — Deterministic PII/institution redaction helper + comparison mode in `lib/screening/` + `/api/screenings/*`
-3. `feature/backend-api-wiring` — Wire new AI capabilities (roadmap, interview questions, Q&A) into screening/API routes and Prisma if persisted
+---
 
-## Do Not
-- **Do not** introduce randomness, `Date.now()` in scoring, or LLM calls inside `lib/scoring/`, `lib/matching/`, or `lib/routing/`.
-- **Do not** violate the core invariants: weights must total 100, and routing must never auto-reject (`Strong Match`, `Review`, `Needs Verification` only).
-- **Do not** break `lib/api/screening-contract.ts` or remove existing response fields consumed by `lib/api/screening-client.ts`.
-- **Do not** edit `components/**`, `app/(dashboard)/**`, or `lib/ai/**`.
-- **Do not** merge to `main` without running `npm run verify` (`typecheck` + `lint` + `test`).
+## 2. API Endpoints You Expose (`app/api/**/route.ts`)
+
+All routes accept/return JSON typed in `@/shared/types` and validate untrusted inputs (returning `400` with `{ error, details }` on bad payloads):
+
+| Route | Input Body | Output | Notes |
+| --- | --- | --- | --- |
+| `POST /api/resume/analyze` | `{ text?: string }` or `multipart/form-data` (`file`) | `ResumeData` | Uses `/api/ingest` parser logic + Person B's `analyzeResumeText` (or `lib/ai/server-extraction.ts` until B merges) |
+| `POST /api/job/analyze` | `{ text: string, title?: string }` | `JobData` | Calls Person B's `analyzeJobText` |
+| `POST /api/match` | `{ resume: ResumeData, job: JobData, weights?: ScoringWeights, biasSafe?: boolean }` | `MatchResult` | Deterministic score + confidence flags + bias-safe redaction + Person B's `enrichGapExplanations` |
+| `POST /api/rank` | `{ resumes: ResumeData[], job: JobData, weights?: ScoringWeights, biasSafe?: boolean }` | `RankedCandidate[]` | Scores & sorts descending by `totalScore`; attaches rank & bias-safe alias |
+| `POST /api/roadmap` | `{ resume: ResumeData, job: JobData, gaps?: SkillGapItem[] }` | `Roadmap` | Calls Person B's `generateRoadmap` |
+| `POST /api/resume/improve` | `{ resume: ResumeData, targetRole?: string }` | `BulletSuggestion[]` | Calls Person B's `suggestBulletImprovements` |
+| `POST /api/interview-questions` | `{ resume: ResumeData, job: JobData, match: MatchResult }` | `InterviewQuestion[]` | Calls Person B's `generateCandidateQuestions` |
+| `POST /api/candidate/chat` | `{ question: string, resume: ResumeData, job?: JobData }` | `CandidateChatResponse` | Calls Person B's `askCandidateResume` |
+
+> **Working before Person B merges:** If `lib/ai/gemini-service.ts` is not on `main` yet, return validated data adapted from `getAIProvider()` + `shared/mocks/*.json` so Person A can test HTTP integration anytime.
+
+---
+
+## 3. Task Order (One Short-Lived Branch Each)
+
+1. `feat/backend-confidence-bias` — Deterministic `confidenceFlag` classifier + `applyBiasSafeMode()` helper + unit tests in `lib/tests/engine.test.ts`.
+2. `feat/backend-match-rank` — Implement `POST /api/resume/analyze`, `POST /api/job/analyze`, `POST /api/match`, and `POST /api/rank` using deterministic scoring + `shared/types.ts`.
+3. `feat/backend-ai-routes` — Implement `POST /api/roadmap`, `POST /api/resume/improve`, `POST /api/interview-questions`, and `POST /api/candidate/chat` wired to Person B's `lib/ai/` exports.
+4. `feat/backend-settings-gemini` — Add `"gemini"` to `ExtractionProviderId` in `lib/settings/types.ts` so `/settings` can also select Gemini alongside `mock` and `ollama`.
+5. `feat/backend-verify` — Run full `npm run verify` + smoke-test all endpoints with `curl` / Vitest.
+
+---
+
+## 4. Do Not
+
+- Do **not** edit `components/**`, `app/(dashboard)/**`, `app/page.tsx`, or `lib/api/**` (Person A).
+- Do **not** edit `lib/ai/**` prompts or Gemini schemas directly (Person B)—file a request in `docs/requests/` if a signature needs adjustment.
+- Do **not** let any LLM output override `totalScore` or `status` (`Strong Match` / `Review` / `Needs Verification`).

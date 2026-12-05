@@ -1,0 +1,31 @@
+{
+  "default": [
+    {
+      "id": "iq-docker-gap",
+      "category": "missing_skill",
+      "targetSkill": "Docker",
+      "question": "Walk us through how you currently package and run your FastAPI + PostgreSQL services locally and promote them to staging without container drift.",
+      "whyAsk": "Docker is a mandatory requirement not cited in work bullets; checks practical deployment readiness vs quick ramp-up potential.",
+      "whatGoodLooksLike": "Explains dependency pinning, environment parity, process management (Uvicorn/Gunicorn), and awareness of container isolation layers.",
+      "triggerContext": "Gap detected: Docker not found in experience or project bullets"
+    },
+    {
+      "id": "iq-redis-depth",
+      "category": "architecture_depth",
+      "targetSkill": "Redis",
+      "question": "In your Ledger Reconciliation prototype, how did you handle Redis lock expiration if a PostgreSQL settlement transaction ran longer than the lock TTL?",
+      "whyAsk": "Redis appears in a project citation rather than production work history; probes real concurrency and failure-mode thinking.",
+      "whatGoodLooksLike": "Discusses fencing tokens, Postgres row/advisory locks as the source of truth, idempotency keys, and safe retry semantics.",
+      "triggerContext": "Confidence flag: Redis verified in project sandbox only"
+    },
+    {
+      "id": "iq-claimed-probe",
+      "category": "claimed_only_probe",
+      "targetSkill": "AWS / Cloud Deployment",
+      "question": "Which AWS compute, networking, or database services have you configured directly vs consumed via a platform team or certification study?",
+      "whyAsk": "Separates hands-on production troubleshooting from resume keyword or foundational certification familiarity.",
+      "whatGoodLooksLike": "Candidly distinguishes hands-on usage (e.g., IAM, RDS, S3, ECS logs) from theoretical familiarity without bluffing.",
+      "triggerContext": "Confidence flag: Claimed in skills/certifications without production bullet"
+    }
+  ]
+}

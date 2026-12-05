@@ -1,0 +1,306 @@
+[
+  {
+    "id": "res-aarav",
+    "candidateName": "Aarav Sharma",
+    "anonymizedLabel": "Candidate #1 (ID-8A4F)",
+    "email": "aarav.sharma@example.com",
+    "location": "Lalitpur, Nepal",
+    "headline": "Lead Backend Engineer · Distributed Python APIs & Cloud Delivery",
+    "yearsOfExperience": 4.2,
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "yearsOfExperience": 4.2,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "FastAPI",
+        "category": "framework",
+        "yearsOfExperience": 2.5,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "database",
+        "yearsOfExperience": 4.2,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Django REST APIs backed by PostgreSQL and tuned composite indexes for order history.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "yearsOfExperience": 3.0,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "PyTest",
+        "category": "tool",
+        "yearsOfExperience": 3.5,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Wrote PyTest integration suites and automated release checks across checkout services.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "Redis",
+        "category": "database",
+        "yearsOfExperience": 2.5,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "CI/CD",
+        "category": "tool",
+        "yearsOfExperience": 2.5,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "AWS",
+        "category": "cloud",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "AWS Certified Cloud Practitioner — Amazon Web Services, 2024",
+        "sourceSection": "certifications"
+      }
+    ],
+    "tools": ["Python", "FastAPI", "Django", "PostgreSQL", "Redis", "Docker", "PyTest", "GitHub Actions", "AWS"],
+    "experience": [
+      {
+        "company": "Everest Commerce",
+        "role": "Lead Backend Engineer",
+        "durationLabel": "Jan 2023 – Present",
+        "years": 2.2,
+        "bullets": [
+          "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+          "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+          "Mentored two backend engineers and led weekly API contract reviews."
+        ],
+        "tools": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "GitHub Actions"]
+      },
+      {
+        "company": "Sagarmatha Tech",
+        "role": "Backend Engineer",
+        "durationLabel": "Jan 2021 – Dec 2022",
+        "years": 2.0,
+        "bullets": [
+          "Built Django REST APIs backed by PostgreSQL and tuned composite indexes for order history.",
+          "Wrote PyTest integration suites and automated release checks across checkout services."
+        ],
+        "tools": ["Python", "Django", "PostgreSQL", "PyTest"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Idempotent Webhook Relay",
+        "summary": "Open-source FastAPI + Redis middleware deduplicating payment webhooks with exponential retry.",
+        "tools": ["Python", "FastAPI", "Redis", "PyTest"],
+        "evidenceQuote": "Idempotent Webhook Relay — FastAPI + Redis middleware deduplicating payment webhooks."
+      }
+    ],
+    "education": [
+      {
+        "institution": "Pulchowk Campus, IOE",
+        "degree": "BE",
+        "field": "Computer Engineering",
+        "graduationYear": 2020
+      }
+    ],
+    "certifications": ["AWS Certified Cloud Practitioner (2024)"],
+    "rawText": "Aarav Sharma\nLalitpur, Nepal | aarav.sharma@example.com\n\nEXPERIENCE\nLead Backend Engineer — Everest Commerce (Jan 2023 – Present)\n- Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.\n- Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.\n- Mentored two backend engineers and led weekly API contract reviews.\n\nBackend Engineer — Sagarmatha Tech (Jan 2021 – Dec 2022)\n- Built Django REST APIs backed by PostgreSQL and tuned composite indexes for order history.\n- Wrote PyTest integration suites and automated release checks across checkout services.\n\nPROJECTS\n- Idempotent Webhook Relay — FastAPI + Redis middleware deduplicating payment webhooks.\n\nEDUCATION\nBE Computer Engineering — Pulchowk Campus, IOE (2016 – 2020)\n\nCERTIFICATIONS\nAWS Certified Cloud Practitioner — Amazon Web Services, 2024\n\nSKILLS\nPython, FastAPI, Django, PostgreSQL, Redis, Docker, PyTest, CI/CD, AWS",
+    "isSample": true
+  },
+  {
+    "id": "res-sanjay",
+    "candidateName": "Sanjay Thapa",
+    "anonymizedLabel": "Candidate #2 (ID-3C9E)",
+    "email": "sanjay.thapa@example.com",
+    "location": "Kathmandu, Nepal",
+    "headline": "Backend & Full-Stack Engineer · Payment APIs & React Dashboards",
+    "yearsOfExperience": 2.4,
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "yearsOfExperience": 2.4,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "FastAPI",
+        "category": "framework",
+        "yearsOfExperience": 2.0,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "database",
+        "yearsOfExperience": 2.4,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Designed PostgreSQL schemas and tuned slow queries for the transaction ledger.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "PyTest",
+        "category": "tool",
+        "yearsOfExperience": 1.5,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Added PyTest unit tests for settlement calculation paths.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "Redis",
+        "category": "database",
+        "confidenceFlag": "verified_project",
+        "evidenceQuote": "Ledger Reconciliation Sandbox — FastAPI prototype using PostgreSQL and Redis locks.",
+        "sourceSection": "projects"
+      },
+      {
+        "name": "React",
+        "category": "framework",
+        "confidenceFlag": "verified_project",
+        "evidenceQuote": "Ops Dashboard — Built internal React and TypeScript dashboard for failed payment review.",
+        "sourceSection": "projects"
+      },
+      {
+        "name": "TypeScript",
+        "category": "language",
+        "confidenceFlag": "verified_project",
+        "evidenceQuote": "Ops Dashboard — Built internal React and TypeScript dashboard for failed payment review.",
+        "sourceSection": "projects"
+      }
+    ],
+    "tools": ["Python", "FastAPI", "PostgreSQL", "PyTest", "Redis", "React", "TypeScript", "Git"],
+    "experience": [
+      {
+        "company": "Himalaya Payments",
+        "role": "Associate Backend Engineer",
+        "durationLabel": "Jan 2024 – Present",
+        "years": 2.4,
+        "bullets": [
+          "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+          "Designed PostgreSQL schemas and tuned slow queries for the transaction ledger.",
+          "Worked on internal endpoints for dispute status updates and added PyTest unit tests for settlement calculation paths."
+        ],
+        "tools": ["Python", "FastAPI", "PostgreSQL", "PyTest"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Ledger Reconciliation Sandbox",
+        "summary": "FastAPI prototype reconciling daily merchant payouts using PostgreSQL and Redis locks.",
+        "tools": ["FastAPI", "PostgreSQL", "Redis"],
+        "evidenceQuote": "Ledger Reconciliation Sandbox — FastAPI prototype using PostgreSQL and Redis locks."
+      },
+      {
+        "name": "Ops Dashboard",
+        "summary": "Internal React and TypeScript dashboard for reviewing failed payment retries.",
+        "tools": ["React", "TypeScript"],
+        "evidenceQuote": "Ops Dashboard — Built internal React and TypeScript dashboard for failed payment review."
+      }
+    ],
+    "education": [
+      {
+        "institution": "Tribhuvan University",
+        "degree": "BSc",
+        "field": "Computer Science",
+        "graduationYear": 2023
+      }
+    ],
+    "certifications": [],
+    "rawText": "Sanjay Thapa\nKathmandu, Nepal | sanjay.thapa@example.com\n\nEXPERIENCE\nAssociate Backend Engineer — Himalaya Payments (Jan 2024 – Present)\n- Built Python and FastAPI services for merchant onboarding and settlement reconciliation.\n- Designed PostgreSQL schemas and tuned slow queries for the transaction ledger.\n- Worked on internal endpoints for dispute status updates and added PyTest unit tests for settlement calculation paths.\n\nPROJECTS\n- Ledger Reconciliation Sandbox — FastAPI prototype using PostgreSQL and Redis locks.\n- Ops Dashboard — Built internal React and TypeScript dashboard for failed payment review.\n\nEDUCATION\nBSc Computer Science — Tribhuvan University (2019 – 2023)\n\nSKILLS\nPython, FastAPI, PostgreSQL, PyTest, Redis, React, TypeScript, Git",
+    "isSample": true
+  },
+  {
+    "id": "res-rohan",
+    "candidateName": "Rohan KC",
+    "anonymizedLabel": "Candidate #3 (ID-7B1D)",
+    "email": "rohan.kc@example.com",
+    "location": "Bhaktapur, Nepal",
+    "headline": "Junior Software Developer · Python Scripting & Frontend UI",
+    "yearsOfExperience": 1.2,
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "yearsOfExperience": 1.2,
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Wrote Python data cleanup scripts and Flask endpoints for CSV report exports.",
+        "sourceSection": "experience"
+      },
+      {
+        "name": "React",
+        "category": "framework",
+        "yearsOfExperience": 1.0,
+        "confidenceFlag": "verified_project",
+        "evidenceQuote": "Campus Event Portal — React and Firebase web app for student club registrations.",
+        "sourceSection": "projects"
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "skills"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "database",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "skills"
+      },
+      {
+        "name": "AWS",
+        "category": "cloud",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "skills"
+      }
+    ],
+    "tools": ["Python", "Flask", "React", "PostgreSQL", "Docker", "AWS"],
+    "experience": [
+      {
+        "company": "Bagmati Digital Studio",
+        "role": "Junior Developer",
+        "durationLabel": "Feb 2025 – Present",
+        "years": 1.2,
+        "bullets": [
+          "Wrote Python data cleanup scripts and Flask endpoints for CSV report exports.",
+          "Helped maintain landing pages and client marketing forms."
+        ],
+        "tools": ["Python", "Flask"]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Campus Event Portal",
+        "summary": "React and Firebase web app for student club registrations.",
+        "tools": ["React", "Firebase"],
+        "evidenceQuote": "Campus Event Portal — React and Firebase web app for student club registrations."
+      }
+    ],
+    "education": [
+      {
+        "institution": "Pokhara University",
+        "degree": "BE",
+        "field": "Software Engineering",
+        "graduationYear": 2024
+      }
+    ],
+    "certifications": [],
+    "rawText": "Rohan KC\nBhaktapur, Nepal | rohan.kc@example.com\n\nEXPERIENCE\nJunior Developer — Bagmati Digital Studio (Feb 2025 – Present)\n- Wrote Python data cleanup scripts and Flask endpoints for CSV report exports.\n- Helped maintain landing pages and client marketing forms.\n\nPROJECTS\n- Campus Event Portal — React and Firebase web app for student club registrations.\n\nEDUCATION\nBE Software Engineering — Pokhara University (2020 – 2024)\n\nSKILLS\nPython, Flask, React, PostgreSQL, Docker, AWS",
+    "isSample": true
+  }
+]

@@ -1,37 +1,68 @@
-# Frontend + UI/UX Agent (`feature/ui-*`)
+# Role: FRONTEND + UI/UX (Person A)
 
-Read [AGENTS.md](../AGENTS.md) first. This file defines your boundaries when working in parallel with the AI and Backend agents.
+> Read [`AGENTS.md`](../AGENTS.md) first.
+> **You own:** `app/page.tsx`, `app/(dashboard)/**`, `components/**`, and `lib/api/**` (browser API clients only).
+> **Do NOT edit:** `lib/ai/**`, `app/api/**`, `lib/scoring/**`, `lib/matching/**`, `lib/routing/**`, `lib/db/**`, `prisma/**`, or `shared/types.ts` (after freeze).
 
-## Owned Paths (Edit Only These)
-- `app/(dashboard)/**` — dashboard, career intelligence, recruitment, candidates, insights, settings pages
-- `app/page.tsx`, `app/layout.tsx`, `app/globals.css` — landing page, root layout, Tailwind v4 `nirman-*` theme tokens
-- `components/**` — `components/ui/`, `components/layout/`, `components/recruitment/`, `components/career/`
-- `lib/store/**` — client cache (`screening-store.ts`)
-- `lib/api/*-client.ts` — browser-side fetch wrappers (`extraction-client.ts`, `screening-client.ts`, `settings-client.ts`)
+---
 
-## Shared / Read-Only Paths (Do Not Edit Without Team Sync)
-- `lib/domain/types.ts` and `types/index.ts` — canonical types (additive optional fields only after sync; prefer filing a request in `docs/requests/` for new fields)
-- `lib/data/sample-data.ts` and `lib/data/demo-resumes.ts` — read-only sample datasets; keep `Sample` / `isSample` badges visible whenever used
-- `lib/utils.ts` — shared formatting and `cn()` helper
+## 1. Responsibilities
 
-## Responsibilities & Interface
-- Build and polish all user-facing views, interactive workflows, charts/breakdowns, weight sliders, and evidence citation UIs.
-- Consume backend and AI capabilities strictly through `lib/api/*-client.ts` (which call `/api/ingest`, `/api/extract/*`, `/api/screenings/*`, `/api/settings/*`).
-- Keep the scoring formula and evidence citations transparent in the UI ("AI understands. Role Fit measures. Humans decide.").
+- **Candidate Fit & Roadmap Studio (`/role-match`)**:
+  - Upload PDF/DOCX/TXT or paste resume + JD, plus 1-click sample presets (3 sample resumes, 2 sample JDs) so live demos never stall.
+  - Visible deterministic scoring formula (`AI extracts · Math scores · Humans decide`) + score breakdown card + verbatim evidence quotes + **Evidence Confidence Flags** (`verified_work`, `verified_project`, `claimed_only`).
+  - Visual **Skill Gap Report** (matched / partial / missing bars + Gemini's *"Why this matters for the role"* note).
+  - **4-Week Personalized Learning Roadmap** (week, target skill, why, hands-on mini-project, deliverable, estimated hours).
+  - **Resume Bullet Improver** (original vs. quantified rewrite grounded strictly in resume facts, highlighting `"Add a metric here"` prompts).
+- **Recruiter Shortlist Dashboard (`/recruitment/[jobId]` & Candidate Detail)**:
+  - Ranked shortlist table with **instant client-side weight sliders** (dragging updates scores, ranks, and queue badges immediately with zero API round-trip).
+  - **Bias-Safe Mode toggle**: strips candidate names, gender cues, emails/locations, and college names on toggle while proving the deterministic score stays identical.
+  - **AI Interview Question Generator** & **Grounded Candidate-vs-Role Q&A box** with verbatim resume citations inside candidate review.
+- **Design & UX**:
+  - Consistent calm design using `nirman-*` Tailwind v4 tokens (`app/globals.css`) and reusable primitives in `components/ui/`.
+  - Loading, empty, and error states for every Gemini/API action.
+  - Never display `"Rejected"` or `"Unfit"`—use `"Strong Match"`, `"Review"`, `"Needs Verification"`, `"Met"`, `"Partial"`, `"Gap"`.
 
-## Mock-First Workflow
-- Develop UI components and states against `lib/data/sample-data.ts`, `lib/data/demo-resumes.ts`, and existing `lib/api/*-client.ts` shapes.
-- Never block waiting on a new AI prompt or backend route: build the UI with typed mock data or optional fields, and file a request in `docs/requests/` for the Backend or AI owner to wire it up.
+---
 
-## Suggested Task Order (One Branch Per Task)
-1. `feature/ui-gap-report` — Skill gap visualization (matched / partial / missing) and gap-note display
-2. `feature/ui-evidence-flags` — Evidence confidence badges ("claimed only" vs "backed by project/work") and inline resume quote highlights
-3. `feature/ui-weight-sliders` — Interactive weight controls & live breakdown view on the recruitment shortlist
-4. `feature/ui-extras` — Roadmap view, resume improvement suggestions panel, bias-safe toggle, or candidate Q&A box (as prioritized)
+## 2. How You Work Without Waiting on Anyone
 
-## Do Not
-- **Do not** import `getAIProvider()`, Prisma (`lib/db/*`), Node file parsers, or `process.env` secrets in client components.
-- **Do not** compute scores, matching, or routing in React components — render what `lib/scoring` / `/api/screenings/*` returns.
-- **Do not** edit `lib/ai/**`, `lib/scoring/**`, `lib/db/**`, `app/api/**`, or `prisma/**`.
-- **Do not** invent sample data that looks like live market data; always preserve `Sample` labels.
-- **Do not** merge to `main` without running `npm run verify` (`typecheck` + `lint` + `test`).
+- Import contracts from `@/shared/types` and mock data through `@/lib/api/hackathon-client`.
+- **Single network gateway:** All hackathon feature calls go through `lib/api/hackathon-client.ts`.
+  - When `NEXT_PUBLIC_USE_MOCKS !== "false"`, it returns realistic data from `shared/mocks/*.json` and computes live weight updates locally.
+  - When `NEXT_PUBLIC_USE_MOCKS === "false"`, it calls Person C's backend endpoints.
+  - **Components never call `fetch()` directly** (except existing document text parsing routed via helper functions in `lib/api/`).
+
+---
+
+## 3. Backend Endpoints You Call (Owned by Person C — Contract Only)
+
+- `POST /api/resume/analyze` -> `ResumeData`
+- `POST /api/job/analyze` -> `JobData`
+- `POST /api/match` -> `MatchResult` *(body: `{ resume, job, weights?, biasSafe? }`)*
+- `POST /api/rank` -> `RankedCandidate[]` *(body: `{ resumes, job, weights?, biasSafe? }`)*
+- `POST /api/roadmap` -> `Roadmap` *(body: `{ resume, job, gaps }`)*
+- `POST /api/resume/improve` -> `BulletSuggestion[]` *(body: `{ resume, targetRole? }`)*
+- `POST /api/interview-questions` -> `InterviewQuestion[]` *(body: `{ resume, job, match }`)*
+- `POST /api/candidate/chat` -> `CandidateChatResponse` *(body: `{ question, resume, job? }`)*
+
+Need an endpoint or payload tweak? Create a request file in `docs/requests/`—never edit `app/api/**`.
+
+---
+
+## 4. Task Order (One Short-Lived Branch Each)
+
+1. `feat/frontend-layout` — Landing page copy update, `AppShell` navigation entry for `/role-match`, visible formula badge.
+2. `feat/frontend-upload` — `lib/api/hackathon-client.ts` + resume/JD upload & paste + 1-click sample resume/JD loader.
+3. `feat/frontend-match-view` — Deterministic score breakdown, verbatim evidence table, and confidence flags (`verified_work` / `verified_project` / `claimed_only`).
+4. `feat/frontend-gap-roadmap` — Visual skill gap bars + Gemini "why it matters" notes + 4-week learning roadmap + bullet improver.
+5. `feat/frontend-recruiter` — Live client-side weight sliders, bias-safe mode toggle, tailored interview questions, and grounded candidate Q&A box.
+6. `feat/frontend-polish` — Demo flow rehearsal transitions, loading skeletons, keyboard accessibility check.
+
+---
+
+## 5. Do Not
+
+- Do **not** edit `lib/ai/**`, `app/api/**`, `lib/scoring/**`, or `prisma/**`.
+- Do **not** create duplicate domain types—import from `@/shared/types` or submit a request in `docs/requests/`.
+- Do **not** hardcode API keys or import `@google/genai` in client components.

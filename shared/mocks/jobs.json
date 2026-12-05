@@ -1,0 +1,147 @@
+[
+  {
+    "id": "job-backend",
+    "title": "Python Backend Developer",
+    "companyLabel": "Apex Payments (Sample)",
+    "department": "Core Platform",
+    "location": "Kathmandu / Hybrid",
+    "minimumYears": 3,
+    "educationRequirement": "BS/BE in Computer Science or equivalent practical experience",
+    "summary": "Build reliable, high-throughput payment and ledger microservices in Python, FastAPI, and PostgreSQL with containerized CI/CD delivery.",
+    "mustHave": [
+      {
+        "id": "req-python",
+        "skill": "Python",
+        "importance": "must_have",
+        "category": "language",
+        "minimumYears": 3,
+        "sourceQuote": "Strong proficiency in Python (3+ years) building production web APIs.",
+        "whyItMatters": "All core settlement and merchant APIs are authored in typed async Python."
+      },
+      {
+        "id": "req-fastapi",
+        "skill": "FastAPI",
+        "importance": "must_have",
+        "category": "framework",
+        "sourceQuote": "Hands-on experience with FastAPI for async service endpoints and OpenAPI contracts.",
+        "whyItMatters": "Used across 14 internal services for schema validation and low-latency async I/O."
+      },
+      {
+        "id": "req-postgres",
+        "skill": "PostgreSQL",
+        "importance": "must_have",
+        "category": "database",
+        "sourceQuote": "Experience with PostgreSQL schema design, indexing, and transactional query tuning.",
+        "whyItMatters": "Financial ledgers depend on ACID transactions, lock-safe migrations, and tuned indexes."
+      },
+      {
+        "id": "req-docker",
+        "skill": "Docker",
+        "importance": "must_have",
+        "category": "tool",
+        "sourceQuote": "Containerization with Docker for reproducible local dev and staging deployments.",
+        "whyItMatters": "Every service ships as a multi-stage container image into staging and production."
+      },
+      {
+        "id": "req-pytest",
+        "skill": "PyTest",
+        "importance": "must_have",
+        "category": "tool",
+        "sourceQuote": "Automated unit and integration testing with PyTest.",
+        "whyItMatters": "Payment reconciliation changes require deterministic regression suites before merge."
+      }
+    ],
+    "niceToHave": [
+      {
+        "id": "req-redis",
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "category": "database",
+        "sourceQuote": "Experience with Redis caching, idempotency keys, and async queues is preferred.",
+        "whyItMatters": "Prevents duplicate webhook charges and offloads hot merchant lookups."
+      },
+      {
+        "id": "req-cicd",
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "category": "tool",
+        "sourceQuote": "Familiarity with GitHub Actions CI/CD pipelines and cloud deployment.",
+        "whyItMatters": "Helps engineers own service rollouts and automated quality gates end to end."
+      },
+      {
+        "id": "req-aws",
+        "skill": "AWS",
+        "importance": "nice_to_have",
+        "category": "cloud",
+        "sourceQuote": "Bonus: deploying containerized workloads on AWS (ECS/RDS).",
+        "whyItMatters": "Production infrastructure runs on AWS ECS and RDS PostgreSQL."
+      }
+    ],
+    "rawText": "We are hiring a Python Backend Developer (3+ years experience) for our Core Platform team.\n\nMust-Have Requirements:\n- Strong proficiency in Python (3+ years) building production web APIs.\n- Hands-on experience with FastAPI for async service endpoints and OpenAPI contracts.\n- Experience with PostgreSQL schema design, indexing, and transactional query tuning.\n- Containerization with Docker for reproducible local dev and staging deployments.\n- Automated unit and integration testing with PyTest.\n\nNice-to-Have:\n- Experience with Redis caching, idempotency keys, and async queues is preferred.\n- Familiarity with GitHub Actions CI/CD pipelines and cloud deployment.\n- Bonus: deploying containerized workloads on AWS (ECS/RDS).",
+    "isSample": true
+  },
+  {
+    "id": "job-fullstack",
+    "title": "Full-Stack Product Engineer",
+    "companyLabel": "Veridian Analytics (Sample)",
+    "department": "Product Engineering",
+    "location": "Remote",
+    "minimumYears": 3,
+    "educationRequirement": "Bachelor's degree in CS/SE or demonstrated product engineering portfolio",
+    "summary": "Own interactive analytics workflows end-to-end across Next.js, TypeScript, Node.js APIs, and PostgreSQL.",
+    "mustHave": [
+      {
+        "id": "fs-ts",
+        "skill": "TypeScript",
+        "importance": "must_have",
+        "category": "language",
+        "sourceQuote": "3+ years shipping strict TypeScript across frontend and backend.",
+        "whyItMatters": "Shared end-to-end contracts prevent schema drift across fast product iterations."
+      },
+      {
+        "id": "fs-react",
+        "skill": "React",
+        "importance": "must_have",
+        "category": "framework",
+        "sourceQuote": "Deep experience building accessible, data-dense UIs in React and Next.js.",
+        "whyItMatters": "Core customer workflows involve live filtering, interactive charts, and tables."
+      },
+      {
+        "id": "fs-postgres",
+        "skill": "PostgreSQL",
+        "importance": "must_have",
+        "category": "database",
+        "sourceQuote": "Relational modeling and query optimization in PostgreSQL.",
+        "whyItMatters": "Powers multi-tenant reporting queries and customer workspaces."
+      },
+      {
+        "id": "fs-docker",
+        "skill": "Docker",
+        "importance": "must_have",
+        "category": "tool",
+        "sourceQuote": "Dockerized service development and reproducible test environments.",
+        "whyItMatters": "Keeps local developer stacks identical to CI integration runners."
+      }
+    ],
+    "niceToHave": [
+      {
+        "id": "fs-redis",
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "category": "database",
+        "sourceQuote": "Nice to have: Redis caching for dashboard query acceleration.",
+        "whyItMatters": "Cuts p95 latency on frequently viewed executive dashboards."
+      },
+      {
+        "id": "fs-cicd",
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "category": "tool",
+        "sourceQuote": "Experience configuring GitHub Actions CI/CD checks.",
+        "whyItMatters": "Automates preview deployments and Playwright/Vitest gates."
+      }
+    ],
+    "rawText": "Full-Stack Product Engineer (3+ years)\n\nMust-Have:\n- 3+ years shipping strict TypeScript across frontend and backend.\n- Deep experience building accessible, data-dense UIs in React and Next.js.\n- Relational modeling and query optimization in PostgreSQL.\n- Dockerized service development and reproducible test environments.\n\nNice-to-Have:\n- Redis caching for dashboard query acceleration.\n- Experience configuring GitHub Actions CI/CD checks.",
+    "isSample": true
+  }
+]
