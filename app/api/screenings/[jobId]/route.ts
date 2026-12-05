@@ -6,6 +6,7 @@ import {
   getScreeningById,
   recomputeScreeningWeights,
 } from "@/lib/db/screenings";
+import { SAMPLE_SCREENINGS } from "@/lib/data/sample-data";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +29,14 @@ export async function GET(
     }
     return NextResponse.json({ screening });
   } catch (error) {
+    const sample = SAMPLE_SCREENINGS.find((s) => s.id === jobId);
+    if (sample) {
+      console.warn(
+        "Database unavailable in GET /api/screenings/[jobId]; serving sample screening fallback.",
+        error
+      );
+      return NextResponse.json({ screening: sample, fallback: true });
+    }
     return routeErrorResponse(error, "GET /api/screenings/[jobId]");
   }
 }

@@ -21,10 +21,9 @@ if (typeof window !== "undefined") {
 }
 
 export function envDefaultSettings(): WorkspaceSettings {
+  const raw = (process.env.AI_PROVIDER ?? "").toLowerCase();
   const provider =
-    (process.env.AI_PROVIDER ?? "").toLowerCase() === "ollama"
-      ? "ollama"
-      : "mock";
+    raw === "gemini" ? "gemini" : raw === "ollama" ? "ollama" : "mock";
 
   return {
     ...DEFAULT_WORKSPACE_SETTINGS,
@@ -47,7 +46,12 @@ function rowToSettings(row: {
   evidenceQualityWeight: number;
 }): WorkspaceSettings {
   return {
-    provider: row.provider === "ollama" ? "ollama" : "mock",
+    provider:
+      row.provider === "gemini"
+        ? "gemini"
+        : row.provider === "ollama"
+          ? "ollama"
+          : "mock",
     ollamaBaseUrl: row.ollamaBaseUrl,
     ollamaModel: row.ollamaModel,
     weights: {

@@ -5,6 +5,7 @@ import {
   validateCreateScreeningInput,
 } from "@/lib/api/screening-contract";
 import { createScreening, listScreenings } from "@/lib/db/screenings";
+import { SAMPLE_SCREENINGS } from "@/lib/data/sample-data";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,7 +32,14 @@ export async function GET(request: Request) {
     const screenings = await listScreenings();
     return NextResponse.json({ screenings });
   } catch (error) {
-    return routeErrorResponse(error, "GET /api/screenings");
+    console.warn(
+      "Database unavailable in GET /api/screenings; serving sample screenings fallback.",
+      error
+    );
+    return NextResponse.json({
+      screenings: SAMPLE_SCREENINGS,
+      fallback: true,
+    });
   }
 }
 
