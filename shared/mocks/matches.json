@@ -1,0 +1,435 @@
+[
+  {
+    "id": "match-sanjay-backend",
+    "resumeId": "res-sanjay",
+    "jobId": "job-backend",
+    "candidateName": "Sanjay Thapa",
+    "anonymizedLabel": "Candidate #2 (ID-3C9E)",
+    "totalScore": 74,
+    "status": "Review",
+    "weights": {
+      "requiredSkills": 50,
+      "experience": 25,
+      "preferredSkills": 15,
+      "evidenceQuality": 10
+    },
+    "componentScores": {
+      "requiredSkills": 40,
+      "experience": 20,
+      "preferredSkills": 5,
+      "evidenceQuality": 9
+    },
+    "rawRatios": {
+      "matchedMustHave": 4,
+      "totalMustHave": 5,
+      "candidateYears": 2.4,
+      "requiredYears": 3,
+      "matchedNiceToHave": 1,
+      "totalNiceToHave": 3,
+      "rawEvidencePoints": 9
+    },
+    "formulaDisplay": "Score = round(50 × 4/5) + round(25 × min(2.4/3.0, 1.25)) + round(15 × 1/3) + 9 = 74 / 100",
+    "breakdown": [
+      {
+        "requirementId": "req-python",
+        "skill": "Python",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+        "sourceSection": "Experience · Himalaya Payments",
+        "whyItMatters": "All core settlement and merchant APIs are authored in typed async Python."
+      },
+      {
+        "requirementId": "req-fastapi",
+        "skill": "FastAPI",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+        "sourceSection": "Experience · Himalaya Payments",
+        "whyItMatters": "Used across 14 internal services for schema validation and low-latency async I/O."
+      },
+      {
+        "requirementId": "req-postgres",
+        "skill": "PostgreSQL",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Designed PostgreSQL schemas and tuned slow queries for the transaction ledger.",
+        "sourceSection": "Experience · Himalaya Payments",
+        "whyItMatters": "Financial ledgers depend on ACID transactions, lock-safe migrations, and tuned indexes."
+      },
+      {
+        "requirementId": "req-docker",
+        "skill": "Docker",
+        "importance": "must_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Every service ships as a multi-stage container image into staging and production."
+      },
+      {
+        "requirementId": "req-pytest",
+        "skill": "PyTest",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Added PyTest unit tests for settlement calculation paths.",
+        "sourceSection": "Experience · Himalaya Payments",
+        "whyItMatters": "Payment reconciliation changes require deterministic regression suites before merge."
+      },
+      {
+        "requirementId": "req-redis",
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "state": "partial",
+        "confidenceFlag": "verified_project",
+        "evidenceQuote": "Ledger Reconciliation Sandbox — FastAPI prototype using PostgreSQL and Redis locks.",
+        "sourceSection": "Projects",
+        "whyItMatters": "Prevents duplicate webhook charges and offloads hot merchant lookups."
+      },
+      {
+        "requirementId": "req-cicd",
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Helps engineers own service rollouts and automated quality gates end to end."
+      },
+      {
+        "requirementId": "req-aws",
+        "skill": "AWS",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Production infrastructure runs on AWS ECS and RDS PostgreSQL."
+      }
+    ],
+    "skillGaps": [
+      {
+        "skill": "Docker",
+        "importance": "must_have",
+        "state": "missing",
+        "coveragePercent": 0,
+        "confidenceFlag": "missing",
+        "whyItMatters": "Mandatory deployment artifact: backend services are packaged as multi-stage Docker images for staging and ECS parity.",
+        "suggestedNextStep": "Containerize your FastAPI + PostgreSQL + Redis sandbox with Docker Compose and healthchecks."
+      },
+      {
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "state": "partial",
+        "coveragePercent": 60,
+        "confidenceFlag": "verified_project",
+        "whyItMatters": "Demonstrated in a prototype project, but production payment roles rely on TTL caching and idempotency keys under load.",
+        "suggestedNextStep": "Extend Redis lock usage to idempotent webhook deduplication with automated PyTest cases."
+      },
+      {
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "coveragePercent": 0,
+        "confidenceFlag": "missing",
+        "whyItMatters": "Teams ship daily via GitHub Actions workflows that run PyTest, lint, and build container images on every PR.",
+        "suggestedNextStep": "Add a `.github/workflows/ci.yml` pipeline running PyTest against a Postgres service container."
+      },
+      {
+        "skill": "AWS",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "coveragePercent": 0,
+        "confidenceFlag": "missing",
+        "whyItMatters": "Understanding ECS task definitions, IAM least privilege, and RDS backups reduces onboarding time.",
+        "suggestedNextStep": "Deploy one containerized FastAPI service to AWS ECS Fargate or App Runner with environment secrets."
+      }
+    ],
+    "biasSafeReport": {
+      "enabled": false,
+      "redactedFields": ["candidateName", "email", "location", "education.institution"],
+      "scoreBeforeRedaction": 74,
+      "scoreAfterRedaction": 74
+    },
+    "calculatedAt": "2026-12-05T07:30:00.000Z"
+  },
+  {
+    "id": "match-aarav-backend",
+    "resumeId": "res-aarav",
+    "jobId": "job-backend",
+    "candidateName": "Aarav Sharma",
+    "anonymizedLabel": "Candidate #1 (ID-8A4F)",
+    "totalScore": 100,
+    "status": "Strong Match",
+    "weights": {
+      "requiredSkills": 50,
+      "experience": 25,
+      "preferredSkills": 15,
+      "evidenceQuality": 10
+    },
+    "componentScores": {
+      "requiredSkills": 50,
+      "experience": 25,
+      "preferredSkills": 15,
+      "evidenceQuality": 10
+    },
+    "rawRatios": {
+      "matchedMustHave": 5,
+      "totalMustHave": 5,
+      "candidateYears": 4.2,
+      "requiredYears": 3,
+      "matchedNiceToHave": 3,
+      "totalNiceToHave": 3,
+      "rawEvidencePoints": 10
+    },
+    "formulaDisplay": "Score = round(50 × 5/5) + min(25, round(25 × 1.25)) + round(15 × 3/3) + 10 = 100 / 100",
+    "breakdown": [
+      {
+        "requirementId": "req-python",
+        "skill": "Python",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "Experience · Everest Commerce",
+        "whyItMatters": "All core settlement and merchant APIs are authored in typed async Python."
+      },
+      {
+        "requirementId": "req-fastapi",
+        "skill": "FastAPI",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "Experience · Everest Commerce",
+        "whyItMatters": "Used across 14 internal services for schema validation and low-latency async I/O."
+      },
+      {
+        "requirementId": "req-postgres",
+        "skill": "PostgreSQL",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Built Django REST APIs backed by PostgreSQL and tuned composite indexes for order history.",
+        "sourceSection": "Experience · Sagarmatha Tech",
+        "whyItMatters": "Financial ledgers depend on ACID transactions, lock-safe migrations, and tuned indexes."
+      },
+      {
+        "requirementId": "req-docker",
+        "skill": "Docker",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+        "sourceSection": "Experience · Everest Commerce",
+        "whyItMatters": "Every service ships as a multi-stage container image into staging and production."
+      },
+      {
+        "requirementId": "req-pytest",
+        "skill": "PyTest",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Wrote PyTest integration suites and automated release checks across checkout services.",
+        "sourceSection": "Experience · Sagarmatha Tech",
+        "whyItMatters": "Payment reconciliation changes require deterministic regression suites before merge."
+      },
+      {
+        "requirementId": "req-redis",
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+        "sourceSection": "Experience · Everest Commerce",
+        "whyItMatters": "Prevents duplicate webhook charges and offloads hot merchant lookups."
+      },
+      {
+        "requirementId": "req-cicd",
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+        "sourceSection": "Experience · Everest Commerce",
+        "whyItMatters": "Helps engineers own service rollouts and automated quality gates end to end."
+      },
+      {
+        "requirementId": "req-aws",
+        "skill": "AWS",
+        "importance": "nice_to_have",
+        "state": "partial",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "AWS Certified Cloud Practitioner — Amazon Web Services, 2024",
+        "sourceSection": "Certifications",
+        "whyItMatters": "Production infrastructure runs on AWS ECS and RDS PostgreSQL."
+      }
+    ],
+    "skillGaps": [
+      {
+        "skill": "AWS (Production ECS/RDS)",
+        "importance": "nice_to_have",
+        "state": "partial",
+        "coveragePercent": 65,
+        "confidenceFlag": "claimed_only",
+        "whyItMatters": "Foundational AWS certification is listed, but no hands-on ECS/RDS production deployment bullet is cited in work history.",
+        "suggestedNextStep": "Document concrete AWS services managed in production or deploy the Webhook Relay project to ECS."
+      }
+    ],
+    "biasSafeReport": {
+      "enabled": false,
+      "redactedFields": ["candidateName", "email", "location", "education.institution"],
+      "scoreBeforeRedaction": 100,
+      "scoreAfterRedaction": 100
+    },
+    "calculatedAt": "2026-12-05T07:30:00.000Z"
+  },
+  {
+    "id": "match-rohan-backend",
+    "resumeId": "res-rohan",
+    "jobId": "job-backend",
+    "candidateName": "Rohan KC",
+    "anonymizedLabel": "Candidate #3 (ID-7B1D)",
+    "totalScore": 54,
+    "status": "Review",
+    "weights": {
+      "requiredSkills": 50,
+      "experience": 25,
+      "preferredSkills": 15,
+      "evidenceQuality": 10
+    },
+    "componentScores": {
+      "requiredSkills": 30,
+      "experience": 10,
+      "preferredSkills": 5,
+      "evidenceQuality": 9
+    },
+    "rawRatios": {
+      "matchedMustHave": 3,
+      "totalMustHave": 5,
+      "candidateYears": 1.2,
+      "requiredYears": 3,
+      "matchedNiceToHave": 1,
+      "totalNiceToHave": 3,
+      "rawEvidencePoints": 9
+    },
+    "formulaDisplay": "Score = round(50 × 3/5) + round(25 × 1.2/3.0) + round(15 × 1/3) + 9 = 54 / 100",
+    "breakdown": [
+      {
+        "requirementId": "req-python",
+        "skill": "Python",
+        "importance": "must_have",
+        "state": "matched",
+        "confidenceFlag": "verified_work",
+        "evidenceQuote": "Wrote Python data cleanup scripts and Flask endpoints for CSV report exports.",
+        "sourceSection": "Experience · Bagmati Digital Studio",
+        "whyItMatters": "All core settlement and merchant APIs are authored in typed async Python."
+      },
+      {
+        "requirementId": "req-fastapi",
+        "skill": "FastAPI",
+        "importance": "must_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Used across 14 internal services for schema validation and low-latency async I/O."
+      },
+      {
+        "requirementId": "req-postgres",
+        "skill": "PostgreSQL",
+        "importance": "must_have",
+        "state": "partial",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "Skills list only (unverified in work/projects)",
+        "whyItMatters": "Financial ledgers depend on ACID transactions, lock-safe migrations, and tuned indexes."
+      },
+      {
+        "requirementId": "req-docker",
+        "skill": "Docker",
+        "importance": "must_have",
+        "state": "partial",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "Skills list only (unverified in work/projects)",
+        "whyItMatters": "Every service ships as a multi-stage container image into staging and production."
+      },
+      {
+        "requirementId": "req-pytest",
+        "skill": "PyTest",
+        "importance": "must_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Payment reconciliation changes require deterministic regression suites before merge."
+      },
+      {
+        "requirementId": "req-redis",
+        "skill": "Redis",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Prevents duplicate webhook charges and offloads hot merchant lookups."
+      },
+      {
+        "requirementId": "req-cicd",
+        "skill": "CI/CD",
+        "importance": "nice_to_have",
+        "state": "missing",
+        "confidenceFlag": "missing",
+        "whyItMatters": "Helps engineers own service rollouts and automated quality gates end to end."
+      },
+      {
+        "requirementId": "req-aws",
+        "skill": "AWS",
+        "importance": "nice_to_have",
+        "state": "partial",
+        "confidenceFlag": "claimed_only",
+        "evidenceQuote": "SKILLS: Python, Flask, React, PostgreSQL, Docker, AWS",
+        "sourceSection": "Skills list only (unverified in work/projects)",
+        "whyItMatters": "Production infrastructure runs on AWS ECS and RDS PostgreSQL."
+      }
+    ],
+    "skillGaps": [
+      {
+        "skill": "FastAPI",
+        "importance": "must_have",
+        "state": "missing",
+        "coveragePercent": 0,
+        "confidenceFlag": "missing",
+        "whyItMatters": "Candidate has Flask scripting experience, whereas the role builds async typed APIs in FastAPI + Pydantic.",
+        "suggestedNextStep": "Migrate one Flask endpoint service to async FastAPI with Pydantic request/response schemas."
+      },
+      {
+        "skill": "PyTest",
+        "importance": "must_have",
+        "state": "missing",
+        "coveragePercent": 0,
+        "confidenceFlag": "missing",
+        "whyItMatters": "No automated testing framework appears anywhere in work history or project descriptions.",
+        "suggestedNextStep": "Add PyTest fixtures and transactional API test suites reaching 80%+ path coverage."
+      },
+      {
+        "skill": "PostgreSQL (Unverified Claim)",
+        "importance": "must_have",
+        "state": "partial",
+        "coveragePercent": 45,
+        "confidenceFlag": "claimed_only",
+        "whyItMatters": "Listed in the skills footer without a single project or work bullet demonstrating schema design or SQL queries.",
+        "suggestedNextStep": "Build and document a normalized PostgreSQL schema with Alembic migrations in a public repo."
+      },
+      {
+        "skill": "Docker (Unverified Claim)",
+        "importance": "must_have",
+        "state": "partial",
+        "coveragePercent": 45,
+        "confidenceFlag": "claimed_only",
+        "whyItMatters": "Listed in the skills footer without containerization evidence in projects or employment.",
+        "suggestedNextStep": "Ship a multi-stage `Dockerfile` and `docker-compose.yml` for your backend API."
+      }
+    ],
+    "biasSafeReport": {
+      "enabled": false,
+      "redactedFields": ["candidateName", "email", "location", "education.institution"],
+      "scoreBeforeRedaction": 54,
+      "scoreAfterRedaction": 54
+    },
+    "calculatedAt": "2026-12-05T07:30:00.000Z"
+  }
+]

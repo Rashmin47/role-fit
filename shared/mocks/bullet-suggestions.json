@@ -1,0 +1,64 @@
+{
+  "res-sanjay": [
+    {
+      "id": "bul-sanjay-1",
+      "sourceSection": "Experience · Himalaya Payments",
+      "originalBullet": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation.",
+      "improvedBullet": "Engineered Python and FastAPI microservices automating merchant onboarding and daily settlement reconciliation across transactional workflows.",
+      "metricPrompt": "Add a metric here: daily settlement volume, number of merchants onboarded, or manual reconciliation hours saved.",
+      "factsPreserved": ["Python", "FastAPI", "merchant onboarding", "settlement reconciliation"]
+    },
+    {
+      "id": "bul-sanjay-2",
+      "sourceSection": "Experience · Himalaya Payments",
+      "originalBullet": "Designed PostgreSQL schemas and tuned slow queries for the transaction ledger.",
+      "improvedBullet": "Designed normalized PostgreSQL ledger schemas and optimized slow reporting queries through targeted indexing to safeguard transaction integrity.",
+      "metricPrompt": "Add a metric here: before/after query execution time (e.g., ms reduction) or ledger row count.",
+      "factsPreserved": ["PostgreSQL schemas", "query tuning", "transaction ledger"]
+    },
+    {
+      "id": "bul-sanjay-3",
+      "sourceSection": "Experience · Himalaya Payments",
+      "originalBullet": "Worked on internal endpoints for dispute status updates and added PyTest unit tests for settlement calculation paths.",
+      "improvedBullet": "Delivered internal FastAPI endpoints for dispute lifecycle updates and authored PyTest unit suites verifying critical settlement calculation paths.",
+      "metricPrompt": "Add a metric here: PyTest coverage percentage, test count, or reduction in post-release regressions.",
+      "factsPreserved": ["internal endpoints", "dispute status updates", "PyTest unit tests", "settlement calculation paths"]
+    }
+  ],
+  "res-rohan": [
+    {
+      "id": "bul-rohan-1",
+      "sourceSection": "Experience · Bagmati Digital Studio",
+      "originalBullet": "Wrote Python data cleanup scripts and Flask endpoints for CSV report exports.",
+      "improvedBullet": "Automated recurring data sanitization in Python and built Flask REST endpoints enabling self-serve CSV report exports.",
+      "metricPrompt": "Add a metric here: number of records cleaned per run or time saved compared to manual spreadsheet exports.",
+      "factsPreserved": ["Python data cleanup scripts", "Flask endpoints", "CSV report exports"]
+    },
+    {
+      "id": "bul-rohan-2",
+      "sourceSection": "Experience · Bagmati Digital Studio",
+      "originalBullet": "Helped maintain landing pages and client marketing forms.",
+      "improvedBullet": "Maintained production client landing pages and lead-capture form workflows to ensure reliable submission handling.",
+      "metricPrompt": "Add a metric here: number of client sites supported, page load improvement, or form uptime.",
+      "factsPreserved": ["landing pages", "client marketing forms"]
+    }
+  ],
+  "res-aarav": [
+    {
+      "id": "bul-aarav-1",
+      "sourceSection": "Experience · Everest Commerce",
+      "originalBullet": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout.",
+      "improvedBullet": "Architected high-volume checkout services in Python and FastAPI backed by PostgreSQL transactions and Redis caching.",
+      "metricPrompt": "Add a metric here: peak checkout requests/sec, p95 latency, or uptime SLA achieved.",
+      "factsPreserved": ["FastAPI", "Python", "PostgreSQL", "Redis", "high-volume checkout"]
+    },
+    {
+      "id": "bul-aarav-2",
+      "sourceSection": "Experience · Everest Commerce",
+      "originalBullet": "Introduced GitHub Actions CI/CD pipelines and multi-stage Docker deployments.",
+      "improvedBullet": "Standardized release delivery by introducing GitHub Actions CI/CD pipelines and multi-stage Docker container builds.",
+      "metricPrompt": "Add a metric here: deployment lead-time reduction, build duration, or release frequency per week.",
+      "factsPreserved": ["GitHub Actions CI/CD", "multi-stage Docker deployments"]
+    }
+  ]
+}

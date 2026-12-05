@@ -1,0 +1,169 @@
+{
+  "shortlist": [
+    {
+      "rank": 1,
+      "resumeId": "res-aarav",
+      "candidateName": "Aarav Sharma",
+      "anonymizedLabel": "Candidate #1 (ID-8A4F)",
+      "email": "aarav.sharma@example.com",
+      "location": "Lalitpur, Nepal",
+      "educationSummary": "BE Computer Engineering · Pulchowk Campus, IOE",
+      "yearsOfExperience": 4.2,
+      "requiredYears": 3,
+      "totalScore": 100,
+      "status": "Strong Match",
+      "decision": "shortlisted",
+      "componentScores": {
+        "requiredSkills": 50,
+        "experience": 25,
+        "preferredSkills": 15,
+        "evidenceQuality": 10
+      },
+      "rawRatios": {
+        "matchedMustHave": 5,
+        "totalMustHave": 5,
+        "candidateYears": 4.2,
+        "requiredYears": 3,
+        "matchedNiceToHave": 3,
+        "totalNiceToHave": 3,
+        "rawEvidencePoints": 10
+      },
+      "matchedSkills": ["Python", "FastAPI", "PostgreSQL", "Docker", "PyTest", "Redis", "CI/CD", "AWS"],
+      "missingMustHave": [],
+      "claimedOnlySkills": ["AWS"],
+      "topEvidenceQuote": "Architected FastAPI and Python services with PostgreSQL and Redis for high-volume checkout."
+    },
+    {
+      "rank": 2,
+      "resumeId": "res-bikash",
+      "candidateName": "Bikash Adhikari",
+      "anonymizedLabel": "Candidate #2 (ID-5D2A)",
+      "email": "bikash.adhikari@example.com",
+      "location": "Kathmandu, Nepal",
+      "educationSummary": "MSc Computer Science · Tribhuvan University",
+      "yearsOfExperience": 6.0,
+      "requiredYears": 3,
+      "totalScore": 97,
+      "status": "Strong Match",
+      "decision": "shortlisted",
+      "componentScores": {
+        "requiredSkills": 50,
+        "experience": 25,
+        "preferredSkills": 15,
+        "evidenceQuality": 7
+      },
+      "rawRatios": {
+        "matchedMustHave": 5,
+        "totalMustHave": 5,
+        "candidateYears": 6.0,
+        "requiredYears": 3,
+        "matchedNiceToHave": 3,
+        "totalNiceToHave": 3,
+        "rawEvidencePoints": 7
+      },
+      "matchedSkills": ["Python", "FastAPI", "PostgreSQL", "Docker", "PyTest", "Redis", "CI/CD", "AWS"],
+      "missingMustHave": [],
+      "claimedOnlySkills": [],
+      "topEvidenceQuote": "Designed FastAPI and Python services for logistics and billing; tuned PostgreSQL clusters and Redis caching."
+    },
+    {
+      "rank": 3,
+      "resumeId": "res-priya",
+      "candidateName": "Priya Karki",
+      "anonymizedLabel": "Candidate #3 (ID-9E1C)",
+      "email": "priya.karki@example.com",
+      "location": "Pokhara, Nepal",
+      "educationSummary": "BSc Computer Science · Kathmandu University",
+      "yearsOfExperience": 3.8,
+      "requiredYears": 3,
+      "totalScore": 71,
+      "status": "Review",
+      "decision": "pending",
+      "componentScores": {
+        "requiredSkills": 40,
+        "experience": 25,
+        "preferredSkills": 0,
+        "evidenceQuality": 6
+      },
+      "rawRatios": {
+        "matchedMustHave": 4,
+        "totalMustHave": 5,
+        "candidateYears": 3.8,
+        "requiredYears": 3,
+        "matchedNiceToHave": 0,
+        "totalNiceToHave": 3,
+        "rawEvidencePoints": 6
+      },
+      "matchedSkills": ["Python", "PostgreSQL", "Docker", "PyTest"],
+      "missingMustHave": ["FastAPI"],
+      "claimedOnlySkills": [],
+      "topEvidenceQuote": "Built Django REST endpoints for inventory and order workflows; optimized PostgreSQL queries and Docker staging."
+    },
+    {
+      "rank": 4,
+      "resumeId": "res-sanjay",
+      "candidateName": "Sanjay Thapa",
+      "anonymizedLabel": "Candidate #4 (ID-3C9E)",
+      "email": "sanjay.thapa@example.com",
+      "location": "Kathmandu, Nepal",
+      "educationSummary": "BSc Computer Science · Tribhuvan University",
+      "yearsOfExperience": 2.4,
+      "requiredYears": 3,
+      "totalScore": 74,
+      "status": "Review",
+      "decision": "pending",
+      "componentScores": {
+        "requiredSkills": 40,
+        "experience": 20,
+        "preferredSkills": 5,
+        "evidenceQuality": 9
+      },
+      "rawRatios": {
+        "matchedMustHave": 4,
+        "totalMustHave": 5,
+        "candidateYears": 2.4,
+        "requiredYears": 3,
+        "matchedNiceToHave": 1,
+        "totalNiceToHave": 3,
+        "rawEvidencePoints": 9
+      },
+      "matchedSkills": ["Python", "FastAPI", "PostgreSQL", "PyTest", "Redis"],
+      "missingMustHave": ["Docker"],
+      "claimedOnlySkills": [],
+      "topEvidenceQuote": "Built Python and FastAPI services for merchant onboarding and settlement reconciliation."
+    },
+    {
+      "rank": 5,
+      "resumeId": "res-rohan",
+      "candidateName": "Rohan KC",
+      "anonymizedLabel": "Candidate #5 (ID-7B1D)",
+      "email": "rohan.kc@example.com",
+      "location": "Bhaktapur, Nepal",
+      "educationSummary": "BE Software Engineering · Pokhara University",
+      "yearsOfExperience": 1.2,
+      "requiredYears": 3,
+      "totalScore": 54,
+      "status": "Review",
+      "decision": "held",
+      "componentScores": {
+        "requiredSkills": 30,
+        "experience": 10,
+        "preferredSkills": 5,
+        "evidenceQuality": 9
+      },
+      "rawRatios": {
+        "matchedMustHave": 3,
+        "totalMustHave": 5,
+        "candidateYears": 1.2,
+        "requiredYears": 3,
+        "matchedNiceToHave": 1,
+        "totalNiceToHave": 3,
+        "rawEvidencePoints": 9
+      },
+      "matchedSkills": ["Python", "PostgreSQL", "Docker", "AWS"],
+      "missingMustHave": ["FastAPI", "PyTest"],
+      "claimedOnlySkills": ["PostgreSQL", "Docker", "AWS"],
+      "topEvidenceQuote": "Wrote Python data cleanup scripts and Flask endpoints for CSV report exports."
+    }
+  ]
+}

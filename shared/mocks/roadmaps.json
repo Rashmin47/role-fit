@@ -1,0 +1,152 @@
+{
+  "res-sanjay": {
+    "id": "roadmap-sanjay-backend",
+    "resumeId": "res-sanjay",
+    "jobId": "job-backend",
+    "targetRole": "Python Backend Developer",
+    "totalEstimatedHours": 34,
+    "summaryNote": "You already have strong verified evidence in Python, FastAPI, PostgreSQL, and PyTest. Closing your Docker gap first unlocks must-have parity, followed by CI/CD automation and production Redis patterns.",
+    "weeks": [
+      {
+        "week": 1,
+        "skill": "Docker",
+        "priority": "must_have",
+        "whyItMatters": "Closes your single missing must-have requirement so every microservice you build runs reproducibly in staging and production.",
+        "miniProjectTitle": "Multi-Stage FastAPI + Postgres Container Stack",
+        "miniProjectBrief": "Package your Ledger Reconciliation Sandbox with a non-root multi-stage Dockerfile, Docker Compose service healthchecks, and Alembic startup migrations.",
+        "proofDeliverable": "Public GitHub PR containing `Dockerfile`, `docker-compose.yml`, and image size reduced under 180 MB.",
+        "estimatedHours": 8
+      },
+      {
+        "week": 2,
+        "skill": "CI/CD (GitHub Actions)",
+        "priority": "nice_to_have",
+        "whyItMatters": "Proves you can automate PyTest regression suites, type checks, and Docker image builds on every pull request.",
+        "miniProjectTitle": "Automated PyTest + Ephemeral Postgres CI Pipeline",
+        "miniProjectBrief": "Create a GitHub Actions workflow spinning up PostgreSQL 16 and Redis 7 service containers, running migrations, PyTest coverage, and container build verification.",
+        "proofDeliverable": "Passing `.github/workflows/ci.yml` badge and branch-protection status check screenshot.",
+        "estimatedHours": 7
+      },
+      {
+        "week": 3,
+        "skill": "Redis (Production Idempotency & Queues)",
+        "priority": "depth_upgrade",
+        "whyItMatters": "Upgrades your project-level Redis lock prototype into production-grade payment idempotency and rate-limiting.",
+        "miniProjectTitle": "Idempotent Payment Webhook Processor",
+        "miniProjectBrief": "Add `Idempotency-Key` middleware backed by atomic Redis `SET NX EX` and dead-letter retry queues, benchmarked under concurrent requests.",
+        "proofDeliverable": "Load-test report + PyTest concurrency test proving zero duplicate ledger entries across 500 parallel retries.",
+        "estimatedHours": 10
+      },
+      {
+        "week": 4,
+        "skill": "AWS (ECS & RDS Deployment)",
+        "priority": "nice_to_have",
+        "whyItMatters": "Demonstrates end-to-end ownership by running your containerized FastAPI service on managed cloud infrastructure.",
+        "miniProjectTitle": "Cloud Deployment with Health & Structured Logs",
+        "miniProjectBrief": "Deploy the containerized reconciliation API to AWS App Runner or ECS Fargate connected to managed PostgreSQL with `/healthz` readiness probes.",
+        "proofDeliverable": "Architecture diagram + live OpenAPI `/docs` endpoint or Terraform/task-definition config.",
+        "estimatedHours": 9
+      }
+    ]
+  },
+  "res-rohan": {
+    "id": "roadmap-rohan-backend",
+    "resumeId": "res-rohan",
+    "jobId": "job-backend",
+    "targetRole": "Python Backend Developer",
+    "totalEstimatedHours": 42,
+    "summaryNote": "Focus first on converting unverified skill-list claims (PostgreSQL, Docker) and missing core tools (FastAPI, PyTest) into backed, citable repository evidence.",
+    "weeks": [
+      {
+        "week": 1,
+        "skill": "FastAPI",
+        "priority": "must_have",
+        "whyItMatters": "Transitions your Python scripting and Flask background into async typed API contracts.",
+        "miniProjectTitle": "Typed Order & Inventory REST Service",
+        "miniProjectBrief": "Build a FastAPI service with Pydantic v2 validation, dependency injection, cursor pagination, and structured error envelopes.",
+        "proofDeliverable": "GitHub repository with OpenAPI schema and 6 documented async endpoints.",
+        "estimatedHours": 12
+      },
+      {
+        "week": 2,
+        "skill": "PostgreSQL",
+        "priority": "must_have",
+        "whyItMatters": "Turns your claimed-only PostgreSQL tag into verifiable schema design and indexing proof.",
+        "miniProjectTitle": "Transactional Schema & Query Optimization Lab",
+        "miniProjectBrief": "Back the FastAPI service with PostgreSQL, Alembic migrations, foreign-key constraints, and `EXPLAIN ANALYZE` index benchmarks.",
+        "proofDeliverable": "Migration history + README benchmark comparing sequential scan vs composite index query latency.",
+        "estimatedHours": 11
+      },
+      {
+        "week": 3,
+        "skill": "PyTest",
+        "priority": "must_have",
+        "whyItMatters": "Backend teams require automated test suites before merging API or database changes.",
+        "miniProjectTitle": "Async Integration Test Suite",
+        "miniProjectBrief": "Write `pytest-asyncio` + `httpx.AsyncClient` integration tests covering happy paths, validation errors, and rollback behavior.",
+        "proofDeliverable": "25+ automated PyTest cases with >85% line coverage.",
+        "estimatedHours": 10
+      },
+      {
+        "week": 4,
+        "skill": "Docker & CI/CD",
+        "priority": "must_have",
+        "whyItMatters": "Turns your claimed Docker keyword into reproducible container and CI evidence.",
+        "miniProjectTitle": "Dockerized Compose + GitHub Actions Check",
+        "miniProjectBrief": "Containerize API + Postgres in `docker-compose.yml` and run the PyTest suite automatically on push via GitHub Actions.",
+        "proofDeliverable": "Working `Dockerfile`, `docker-compose.yml`, and green GitHub Actions workflow run.",
+        "estimatedHours": 9
+      }
+    ]
+  },
+  "res-aarav": {
+    "id": "roadmap-aarav-backend",
+    "resumeId": "res-aarav",
+    "jobId": "job-backend",
+    "targetRole": "Python Backend Developer",
+    "totalEstimatedHours": 16,
+    "summaryNote": "You already meet 100% of core requirements. Use a short 4-week sprint to convert your certification-only AWS credential into documented infrastructure-as-code proof and interview-ready system design artifacts.",
+    "weeks": [
+      {
+        "week": 1,
+        "skill": "AWS ECS & IAM Architecture",
+        "priority": "depth_upgrade",
+        "whyItMatters": "Upgrades your AWS Cloud Practitioner certification into verifiable production deployment evidence.",
+        "miniProjectTitle": "Terraform ECS Fargate Blueprint for FastAPI",
+        "miniProjectBrief": "Package your Idempotent Webhook Relay with Terraform modules for ECS Fargate, ALB health checks, and least-privilege IAM roles.",
+        "proofDeliverable": "Public `infra/` directory with validated `terraform plan` output.",
+        "estimatedHours": 5
+      },
+      {
+        "week": 2,
+        "skill": "PostgreSQL High-Concurrency Tuning",
+        "priority": "depth_upgrade",
+        "whyItMatters": "Sharpens senior-level depth on connection pooling, lock contention, and partitioning for ledger interviews.",
+        "miniProjectTitle": "PgBouncer & Advisory Lock Benchmark",
+        "miniProjectBrief": "Benchmark hot-row settlement updates with `SELECT ... FOR UPDATE SKIP LOCKED` and PgBouncer pooling.",
+        "proofDeliverable": "Concise benchmark write-up showing throughput and p99 latency under contention.",
+        "estimatedHours": 4
+      },
+      {
+        "week": 3,
+        "skill": "Observability (OpenTelemetry)",
+        "priority": "nice_to_have",
+        "whyItMatters": "Differentiates lead backend candidates during architecture deep dives.",
+        "miniProjectTitle": "Distributed Tracing Across FastAPI + Redis + Postgres",
+        "miniProjectBrief": "Instrument FastAPI requests, SQL queries, and Redis spans with OpenTelemetry exported to Grafana Tempo / Jaeger.",
+        "proofDeliverable": "Trace waterfall screenshot + instrumentation module in repo.",
+        "estimatedHours": 4
+      },
+      {
+        "week": 4,
+        "skill": "System Design Case Study",
+        "priority": "depth_upgrade",
+        "whyItMatters": "Packages your 4.2 years of checkout architecture into clear metrics for final-round interviews.",
+        "miniProjectTitle": "Checkout Reliability Architecture Memo",
+        "miniProjectBrief": "Document failure modes, idempotency guarantees, and rollback runbooks from your Webhook Relay design.",
+        "proofDeliverable": "2-page technical RFC attached to your portfolio.",
+        "estimatedHours": 3
+      }
+    ]
+  }
+}

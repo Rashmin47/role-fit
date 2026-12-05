@@ -1,0 +1,1 @@
+Read [AGENTS.md](./AGENTS.md) first for non-negotiable rules, folder ownership, and Git workflow, then read your assigned role playbook in `agents/frontend.md`, `agents/ai.md`, or `agents/backend.md`.
