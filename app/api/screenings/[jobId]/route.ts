@@ -6,7 +6,10 @@ import {
   getScreeningById,
   recomputeScreeningWeights,
 } from "@/lib/db/screenings";
-import { getEphemeralScreening } from "@/lib/db/ephemeral-store";
+import {
+  getEphemeralScreening,
+  recomputeEphemeralScreeningWeights,
+} from "@/lib/db/ephemeral-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -84,6 +87,17 @@ export async function PATCH(
     const screening = await recomputeScreeningWeights(jobId, validated.value);
     return NextResponse.json({ screening });
   } catch (error) {
+    const fallbackScreening = recomputeEphemeralScreeningWeights(
+      jobId,
+      validated.value
+    );
+    if (fallbackScreening) {
+      console.warn(
+        "Database unavailable in PATCH weights; recomputed in-memory fallback.",
+        error
+      );
+      return NextResponse.json({ screening: fallbackScreening, fallback: true });
+    }
     return routeErrorResponse(error, "PATCH /api/screenings/[jobId]");
   }
 }

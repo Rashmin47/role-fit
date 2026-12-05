@@ -3,6 +3,7 @@ import { checkRateLimit, clientIdentifier } from "@/lib/api/rate-limit";
 import { readJsonBody, routeErrorResponse } from "@/lib/api/route-errors";
 import { validateDecisionInput } from "@/lib/api/screening-contract";
 import { updateCandidateDecision } from "@/lib/db/screenings";
+import { updateEphemeralCandidateDecision } from "@/lib/db/ephemeral-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,6 +57,18 @@ export async function PATCH(
     );
     return NextResponse.json({ candidate });
   } catch (error) {
+    const fallbackCandidate = updateEphemeralCandidateDecision(
+      jobId,
+      candidateId,
+      validated.value
+    );
+    if (fallbackCandidate) {
+      console.warn(
+        "Database unavailable in PATCH decision; updated in-memory fallback.",
+        error
+      );
+      return NextResponse.json({ candidate: fallbackCandidate, fallback: true });
+    }
     return routeErrorResponse(
       error,
       "PATCH /api/screenings/[jobId]/candidates/[candidateId]"
