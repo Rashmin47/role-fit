@@ -68,6 +68,8 @@ function rowToSettings(row: {
  * initialized yet. The UI surfaces the fallback so configuration is never
  * silently misrepresented.
  */
+let memorySettings: WorkspaceSettings | null = null;
+
 export async function loadWorkspaceSettings(): Promise<{
   settings: WorkspaceSettings;
   persisted: boolean;
@@ -81,19 +83,19 @@ export async function loadWorkspaceSettings(): Promise<{
       return { settings: rowToSettings(row), persisted: true };
     }
 
-    return { settings: envDefaultSettings(), persisted: false };
+    return { settings: memorySettings ?? envDefaultSettings(), persisted: false };
   } catch (error) {
     console.warn(
-      "Could not read workspace settings; using environment defaults.",
+      "Could not read workspace settings; using environment/session defaults.",
       error
     );
-    return { settings: envDefaultSettings(), persisted: false };
+    return { settings: memorySettings ?? envDefaultSettings(), persisted: false };
   }
 }
 
 export async function saveWorkspaceSettings(
   input: unknown
-): Promise<WorkspaceSettings> {
+): Promise<{ settings: WorkspaceSettings; persisted: boolean }> {
   const validated = validateWorkspaceSettings(input);
   if (!validated.valid || !validated.value) {
     throw new SettingsValidationError(
@@ -102,6 +104,8 @@ export async function saveWorkspaceSettings(
   }
 
   const settings = validated.value;
+  memorySettings = settings;
+
   const shared = {
     provider: settings.provider,
     ollamaBaseUrl: settings.ollamaBaseUrl,
@@ -112,13 +116,23 @@ export async function saveWorkspaceSettings(
     evidenceQualityWeight: settings.weights.evidenceQuality,
   };
 
-  const row = await prisma.workspaceSettings.upsert({
-    where: { id: "default" },
-    update: shared,
-    create: { id: "default", ...shared },
-  });
+  try {
+    const row = await prisma.workspaceSettings.upsert({
+      where: { id: "default" },
+      update: shared,
+      create: { id: "default", ...shared },
+    });
 
-  return rowToSettings(row);
+    const saved = rowToSettings(row);
+    memorySettings = saved;
+    return { settings: saved, persisted: true };
+  } catch (error) {
+    console.warn(
+      "Database unavailable in saveWorkspaceSettings; stored settings in server memory.",
+      error
+    );
+    return { settings, persisted: false };
+  }
 }
 
 export class SettingsValidationError extends Error {

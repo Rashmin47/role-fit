@@ -40,8 +40,8 @@ export async function PUT(request: Request) {
   if (!body.ok) return body.response;
 
   try {
-    const settings = await saveWorkspaceSettings(body.value);
-    return NextResponse.json({ settings, persisted: true });
+    const { settings, persisted } = await saveWorkspaceSettings(body.value);
+    return NextResponse.json({ settings, persisted });
   } catch (error) {
     return routeErrorResponse(error, "PUT /api/settings");
   }
