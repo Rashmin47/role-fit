@@ -1,12 +1,13 @@
 /**
  * Role Fit AI Provider Factory & Base Interfaces
- * Supports Ollama open-weight LLMs and local offline deterministic extraction.
- * ZERO proprietary cloud LLM APIs.
+ * Supports offline deterministic extraction, Ollama open-weight LLMs, and Google Gemini.
+ * All API keys remain server-side only.
  */
 
 import { StructuredJobRequirements, CandidateProfile } from "./schemas";
 import { MockAIProvider } from "./mock-provider";
 import { OllamaAIProvider } from "./ollama-provider";
+import { GeminiAIProvider } from "./gemini-provider";
 
 export interface AIProviderRunInfo {
   provider: string;
@@ -18,6 +19,8 @@ export interface AIProviderConfig {
   provider?: string;
   ollamaBaseUrl?: string;
   ollamaModel?: string;
+  geminiApiKey?: string;
+  geminiModel?: string;
 }
 
 export interface AIProvider {
@@ -39,6 +42,10 @@ export interface AIProvider {
 }
 
 export function getAIProvider(config: AIProviderConfig = {}): AIProvider {
+  if (process.env.GEMINI_MOCK?.toLowerCase() === "true") {
+    return new MockAIProvider();
+  }
+
   const providerType = (
     config.provider ??
     process.env.AI_PROVIDER ??
@@ -54,8 +61,15 @@ export function getAIProvider(config: AIProviderConfig = {}): AIProvider {
     );
   }
 
+  if (providerType === "gemini") {
+    return new GeminiAIProvider(
+      config.geminiApiKey ?? process.env.GEMINI_API_KEY ?? "",
+      config.geminiModel ?? process.env.GEMINI_MODEL ?? "gemini-2.5-flash"
+    );
+  }
+
   return new MockAIProvider();
 }
 
 export * from "./schemas";
-export { MockAIProvider, OllamaAIProvider };
+export { MockAIProvider, OllamaAIProvider, GeminiAIProvider };

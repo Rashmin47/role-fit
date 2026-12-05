@@ -3,6 +3,7 @@ import {
   ExtractionError,
   extractCandidateProfileOnServer,
 } from "@/lib/ai/server-extraction";
+import { redactCandidateProfile } from "@/lib/ai/bias-safe";
 import { checkRateLimit, clientIdentifier } from "@/lib/api/rate-limit";
 import {
   loadWorkspaceSettings,
@@ -89,7 +90,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { text, name } = body as Record<string, unknown>;
+  const { text, name, biasSafe } = body as Record<string, unknown>;
 
   if (typeof text !== "string" || text.trim().length < MIN_TEXT_CHARS) {
     return NextResponse.json(
@@ -124,6 +125,12 @@ export async function POST(request: Request) {
       typeof name === "string" ? name.trim() || undefined : undefined,
       toProviderConfig(settings)
     );
+    if (biasSafe === true) {
+      return NextResponse.json({
+        ...result,
+        profile: redactCandidateProfile(result.profile),
+      });
+    }
     return NextResponse.json(result);
   } catch (error) {
     return errorResponse(error);

@@ -41,8 +41,8 @@ Break these and you have broken the product:
    Given the same candidate, requirements, and weights, the score must be identical. Do not introduce randomness, time dependence, or model calls into scoring.
 5. **Validated boundaries.**
    External/AI output must be validated (`lib/ai/schemas.ts`) before it enters the engine.
-6. **Local / open-weight AI only.**
-   No OpenAI, Anthropic, Gemini, or other proprietary cloud LLM APIs. Providers are `mock` and `ollama`.
+6. **Server-side AI providers behind a validated `AIProvider` interface.**
+   Current built-in providers are `mock` and `ollama`, and additional cloud or local providers (such as `gemini`) may be added behind `lib/ai/provider.ts`. Keep all API keys server-side only (`.env`, never `NEXT_PUBLIC_*` or client code), keep `mock` working for offline tests/fallback, and validate all outputs through `lib/ai/schemas.ts`.
 7. **Scoring weights must total 100.**
    Required skills + experience + preferred skills + evidence quality = 100.
 8. **Never present sample data as live market data.**
@@ -479,3 +479,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

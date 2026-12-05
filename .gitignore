@@ -37,3 +37,6 @@ next-env.d.ts
 
 # prisma generated client (Prisma ORM 7)
 prisma/generated/
+
+# local AI response cache
+lib/ai/.cache/
